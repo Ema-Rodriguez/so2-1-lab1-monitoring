@@ -8,8 +8,9 @@ static FILE *log_file = NULL;
 
 static void current_time_str(char *buffer) {
     time_t now = time(NULL);
-    struct tm *t = localtime(&now);
-    strftime(buffer, 100, "%a %b %d %H:%M:%S %Y", t);
+    struct tm t;
+    localtime_r(&now, &t);
+    strftime(buffer, 100, "%a %b %d %H:%M:%S %Y", &t);
 }
 
 void initialize_logger(void) {
@@ -25,6 +26,9 @@ void log_event(const char *event) {
         current_time_str(time_buf);
         fprintf(log_file, "%s, %s\n", time_buf, event);
         fflush(log_file); // Ensure it's written immediately
+        
+        // También imprimir en consola para verlo en tiempo real
+        printf("[LOG] %s: %s\n", time_buf, event);
     }
 }
 

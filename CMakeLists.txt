@@ -58,9 +58,11 @@ add_executable(Client ${CLIENT_SOURCES})
 target_include_directories(Server PUBLIC lib/libemergency/include lib/libalerts/include lib/libsupplies/include ${cJSON_SOURCE_DIR})
 target_include_directories(Client PUBLIC include ${cJSON_SOURCE_DIR})
 
+find_package(Threads REQUIRED)
+
 # Link libraries (rt is required for POSIX Message Queues)
-target_link_libraries(Server libalerts libsupplies libemergency cjson rt)
-target_link_libraries(Client cjson rt)
+target_link_libraries(Server libalerts libsupplies libemergency cjson rt Threads::Threads)
+target_link_libraries(Client cjson rt Threads::Threads)
 
 # CPack configuration for DEB and RPM
 set(CPACK_PACKAGE_NAME "MonitoringApp")

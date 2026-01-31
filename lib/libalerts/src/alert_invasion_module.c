@@ -10,8 +10,9 @@
 
 void current_datetime(char *buffer) {
     time_t now = time(NULL);
-    struct tm *t = localtime(&now);
-    strftime(buffer, 100, "%a %b %d %H:%M:%S %Y", t);
+    struct tm t;
+    localtime_r(&now, &t);
+    strftime(buffer, 100, "%a %b %d %H:%M:%S %Y", &t);
 }
 
 void start_simulation(void) {
