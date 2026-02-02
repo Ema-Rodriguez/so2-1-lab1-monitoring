@@ -1,0 +1,2 @@
+add_library(libemergency SHARED src/emergency_notification_module.c)
+target_include_directories(libemergency PUBLIC include)
